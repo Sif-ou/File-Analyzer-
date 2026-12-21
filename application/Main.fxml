@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToolBar?>
+<?import javafx.scene.control.TreeView?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Line?>
+
+<AnchorPane maxHeight="-Infinity" prefHeight="664.0" prefWidth="861.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.Controller">
+   <children>
+   
+   
+      <MenuBar maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="26.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <menus>
+          <Menu mnemonicParsing="false" text="File">
+            <items>
+                  <MenuItem mnemonicParsing="false" text="New Folder" />
+                  <MenuItem mnemonicParsing="false" onAction="#LoadFolder" text="Open Folder" />
+                  <MenuItem fx:id="close_folder_menuitem" mnemonicParsing="false" onAction="#CloseFolder" text="Close Folder" />
+                  <MenuItem mnemonicParsing="false" text="New" />
+                  
+                  <MenuItem fx:id="load_file_menu" mnemonicParsing="false" onAction="#LoadFile" text="Load" />
+                  <MenuItem fx:id="load_file_menu1" mnemonicParsing="false" onAction="#CloseFolder" text="remove file" />
+                 
+                  <MenuItem mnemonicParsing="false" text="Save" />
+                  
+                  <MenuItem mnemonicParsing="false" text="Safe as" />
+            </items>
+          </Menu>
+          <Menu mnemonicParsing="false" text="Edit">
+            <items>
+                  <RadioMenuItem fx:id="multi_analysis" mnemonicParsing="false" onAction="#MultiSelc" text="multi-analysis" />
+              <MenuItem mnemonicParsing="false" onAction="#Undo" text="undo" />
+                  <MenuItem mnemonicParsing="false" onAction="#Redo" text="redo" />
+            </items>
+          </Menu>
+            <Menu mnemonicParsing="false" text="Window">
+               <items>
+                  <Menu mnemonicParsing="false" text="Appearance">
+                    <items>
+                      <MenuItem fx:id="screen_btn" mnemonicParsing="false" onAction="#ScreenAdjust" text=" full screen        ctrl + F11" />
+                    </items>
+                  </Menu>
+               </items>
+            </Menu>
+          <Menu mnemonicParsing="false" text="Help">
+            <items>
+              <MenuItem mnemonicParsing="false" text="About" />
+            </items>
+          </Menu>
+        </menus>
+      </MenuBar>
+      
+      
+      
+      <ToolBar layoutY="26.0" maxHeight="-Infinity" maxWidth="1.7976931348623157E308" minHeight="-Infinity" prefHeight="40.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+        <items>
+            <Button fx:id="load_file_button" accessibleRole="IMAGE_VIEW" mnemonicParsing="false" onAction="#LoadFile" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="27.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../assets/new-file-icon_.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Line endX="-100.00017547607422" endY="40.0928955078125" startX="-100.0" stroke="#aca0a0" />
+            <Button mnemonicParsing="false" onAction="#LoadFolder" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="25.0" fitWidth="25.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../assets/folder_icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
+            <Line endX="-133.47032165527344" endY="0.6223465204238892" startX="-133.47032165527344" startY="-39.47054672241211" stroke="#aca0a0" />
+            <Button fx:id="analysis_button" accessibleRole="IMAGE_VIEW" mnemonicParsing="false" onAction="#AnalysisFile" prefHeight="25.0" prefWidth="25.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="25.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../assets/icon.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Line endX="100.0" startX="100.00000762939453" startY="-40.07740020751953" stroke="#aca0a0" />
+            <Button fx:id="multi_analysis_button" mnemonicParsing="false" onAction="#Multi_analysis" prefHeight="38.0" prefWidth="29.0" style="-fx-background-color: transparent;">
+               <graphic>
+                  <ImageView fitHeight="29.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../assets/multi_txt.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+        </items>
+      </ToolBar>
+      <AnchorPane layoutY="82.4" prefHeight="584.0" prefWidth="218.0" style="-fx-background-color: white;" AnchorPane.bottomAnchor="8.0" AnchorPane.topAnchor="82.0">
+         <children>
+            <TreeView fx:id="main_TreeView" layoutX="5.0" layoutY="7.2" maxHeight="584.0" maxWidth="208.0" minHeight="576.0" minWidth="207.0" onContextMenuRequested="#SelectFile" onMouseClicked="#SelectFile" prefHeight="576.0" prefWidth="208.0" styleClass="TreeViewExplorer_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="1.0" AnchorPane.leftAnchor="5.0" AnchorPane.rightAnchor="6.0" AnchorPane.topAnchor="7.0" />
+         </children>
+      </AnchorPane>
+      <SplitPane dividerPositions="0.6133241758241758" layoutX="214.4" layoutY="90.4" orientation="VERTICAL" prefHeight="576.0" prefWidth="642.0" styleClass="MainPane_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="9.0" AnchorPane.leftAnchor="214.0" AnchorPane.rightAnchor="5.0" AnchorPane.topAnchor="90.0">
+        <items>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="349.0" prefWidth="613.0">
+               <children>
+                  <TabPane fx:id="main_tab" prefHeight="346.0" prefWidth="642.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="0.8000000000000114" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="-4.7999999999999545" AnchorPane.topAnchor="0.0">
+                    <tabs>
+                      <Tab fx:id="content_tab" text="Content">
+                        <content>
+                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                 <children>
+                                    <TextArea fx:id="text_display" layoutX="-2.0" onContextMenuRequested="#LoadFile" prefHeight="346.0" prefWidth="642.0" style="-fx-background-color: none;" styleClass="TextArea_fileContent_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="0.8000000000000114" AnchorPane.leftAnchor="-2.0" AnchorPane.rightAnchor="-2.0" AnchorPane.topAnchor="0.0" />
+                                 </children>
+                              </AnchorPane>
+                        </content>
+                      </Tab>
+                      <Tab fx:id="Multi_analysis_tab" text="Multi-analysis">
+                        <content>
+                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                 <children>
+                                    <TextArea fx:id="display_list_content" layoutX="319.2" layoutY="35.0" prefHeight="318.0" prefWidth="323.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="319.2" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                    <ListView fx:id="list_view" layoutX="40.0" layoutY="50.0" onMouseClicked="#DisplayItem_Result" prefHeight="318.0" prefWidth="314.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children>
+                              </AnchorPane>
+                        </content>
+                      </Tab>
+                    </tabs>
+                  </TabPane>
+               </children>
+            </AnchorPane>
+          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="222.0" prefWidth="638.0">
+               <children>
+                  <TabPane fx:id="main_TabPane" layoutY="-2.0" prefHeight="222.0" prefWidth="638.0" tabClosingPolicy="UNAVAILABLE" AnchorPane.bottomAnchor="1.5999999999999943" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="-2.0">
+                    <tabs>
+                      <Tab fx:id="console_tab" text="console">
+                           <content>
+                              <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                                 <children>
+                                    <TextArea fx:id="console_tab_textarea" editable="false" layoutX="40.0" layoutY="39.2" prefHeight="102.0" prefWidth="570.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children>
+                              </AnchorPane>
+                           </content></Tab>
+                        <Tab fx:id="terminal_tab" text="Terminal">
+                          <content>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="162.0" prefWidth="638.0">
+                                 <children>
+                                    <TextArea layoutX="14.0" layoutY="34.4" prefHeight="116.0" prefWidth="638.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children></AnchorPane>
+                          </content>
+                        </Tab>
+                        <Tab fx:id="problem_tab" text="problems">
+                          <content>
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                                 <children>
+                                    <TextArea fx:id="problem_tab_textarea" editable="false" layoutX="7.0" layoutY="47.2" prefHeight="90.0" prefWidth="638.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children></AnchorPane>
+                          </content>
+                        </Tab>
+                      <Tab fx:id="details_tab" text="details">
+                           <content>
+                              <AnchorPane prefHeight="200.0" prefWidth="200.0">
+                                 <children>
+                                    <TextArea fx:id="details_tab_textarea" editable="false" layoutY="34.0" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" onContextMenuRequested="#SelectFile" prefHeight="108.0" prefWidth="638.0" styleClass="TextArea_whiteTheme" stylesheets="@application.css" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+                                 </children>
+                              </AnchorPane>
+                           </content>
+                        </Tab>
+                    </tabs>
+                  </TabPane>
+               </children>
+            </AnchorPane>
+        </items>
+      </SplitPane>
+      <ProgressBar fx:id="progress_bar" layoutX="765.0" layoutY="70.0" prefHeight="18.0" prefWidth="121.0" progress="0.0" AnchorPane.rightAnchor="6.0" />
+   </children>
+</AnchorPane>
