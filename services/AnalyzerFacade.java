@@ -46,6 +46,16 @@ public final class AnalyzerFacade {
 
 	/* ------------------------------ loading ------------------------------ */
 
+	/** Can this file be opened? The answer comes from the file creator, the single owner of that rule. */
+	public boolean canLoad ( File file ) {
+		return fileCreator.canCreate( file ) ;
+	}
+
+	public String allowedFileTypes () {
+		return Explorer_Files.getFilesTypes() ;
+	}
+
+
 	/** Creates a file node and loads its content. progress goes from 0.0 to 1.0. */
 	public Explorer_Files loadFile ( File file , DoubleConsumer progress ) throws IOException {
 

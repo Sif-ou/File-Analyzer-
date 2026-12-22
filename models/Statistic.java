@@ -142,7 +142,7 @@ public class Statistic {
 				"Digits : " + digits_count + "\n" +
 				"Word : " + word_table.size()  + "\n" +
 				"Frequent Word : "+ FrequentWord() + "\n" +
-				"Unique Words : "+ ( check.isEmpty() || check == null ? '/' : TextUtils.formatWordList( UniqueWords() , 15 ) ); //UniqueWords().toString() ;
+				"Unique Words : "+ ( check == null || check.isEmpty() ? "/" : TextUtils.formatWordList( UniqueWords() , 15 ) ); //UniqueWords().toString() ;
 	}
 
 }

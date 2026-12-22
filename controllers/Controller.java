@@ -208,8 +208,8 @@ public class Controller {
         File file = filechooser.showOpenDialog(null);
         if (file == null) return;
 
-        if (!Explorer_Files.isFileAllowed(file)) {
-            showWarning( "Cant Load This Type of file\nLoad only " + Explorer_Files.getFilesTypes() );
+        if (!facade.canLoad(file)) {
+            showWarning( "Cant Load This Type of file\nLoad only " + facade.allowedFileTypes() );
             return;
         }
 

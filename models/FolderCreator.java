@@ -1,6 +1,7 @@
 package models;
 
 import java.io.File;
+import java.nio.file.Files;
 import java.util.List;
 
 /**
@@ -9,17 +10,21 @@ import java.util.List;
  *
  * It only knows the children's creators through the NodeCreator type: for each child
  * it asks every creator "canCreate(child)?" and lets the first one that says yes build it.
- * Adding a new kind of node later = adding one creator to the list, this loop does not change.
+ * The loop never changes when a new kind of node is added; only the list below does
+ * (a new creator is registered in the constructor).
  */
 public class FolderCreator extends NodeCreator<Folder> {
 
-	private static final List<NodeCreator<? extends FileNode>> CHILD_CREATORS =
-			List.of( new FolderCreator() , new FileCreator() ) ;
+	private final List<NodeCreator<? extends FileNode>> childCreators ;
 
-	/** Only existing directories. */
+	public FolderCreator () {
+		childCreators = List.of( this , new FileCreator() ) ;   // a folder's children: sub-folders or files
+	}
+
+	/** Only real directories (symbolic links are skipped so a link loop can never recurse forever). */
 	@Override
 	public boolean canCreate ( File f ) {
-		return f != null && f.isDirectory() ;
+		return f != null && f.isDirectory() && ! Files.isSymbolicLink( f.toPath() ) ;
 	}
 
 	@Override
@@ -31,7 +36,7 @@ public class FolderCreator extends NodeCreator<Folder> {
 
 		if ( children != null )
 			for ( File child : children )
-				for ( NodeCreator<? extends FileNode> creator : CHILD_CREATORS )
+				for ( NodeCreator<? extends FileNode> creator : childCreators )
 					if ( creator.canCreate( child ) ) {
 						folder.add( creator.build( child ) ) ;     // polymorphic: FileNode, file or folder
 						break ;

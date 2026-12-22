@@ -11,10 +11,22 @@ public class MacroCommand implements Command {
 		this.commands = List.of( commands ) ;
 	}
 
+	/** If a step fails, the steps already done are undone (in reverse order) and the error is rethrown. */
 	@Override
 	public void execute () {
-		for ( Command command : commands )
-			command.execute() ;
+
+		int done = 0 ;
+
+		try {
+			for ( Command command : commands ) {
+				command.execute() ;
+				done++ ;
+			}
+		} catch ( RuntimeException e ) {
+			for ( int i = done - 1 ; i >= 0 ; i-- )
+				commands.get( i ).undo() ;
+			throw e ;
+		}
 	}
 
 	@Override

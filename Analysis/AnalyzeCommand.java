@@ -28,7 +28,14 @@ public class AnalyzeCommand implements Command {
 	public void execute () {
 
 		before = file.snapshotStats() ;
-		strategy.analyze( file ) ;
+
+		try {
+			strategy.analyze( file ) ;
+		} catch ( RuntimeException e ) {
+			file.restoreStats( before ) ;        // a failed analysis leaves the file untouched
+			throw e ;
+		}
+
 		file.SetStatistics_Cond( false ) ;       // statistics are now available
 	}
 
